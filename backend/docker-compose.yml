@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: skinx-postgres
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-skinx}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skinx}
+      POSTGRES_DB: ${POSTGRES_DB:-skinx}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-skinx} -d ${POSTGRES_DB:-skinx}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
