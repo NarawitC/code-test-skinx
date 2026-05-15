@@ -4,11 +4,15 @@ Next.js web app for the SkinX fullstack assignment. See the root `CLAUDE.md` for
 
 ## Stack
 
-- **Framework:** Next.js (App Router)
+- **Framework:** Next.js 16 with App Router
+- **Styling:** Tailwind CSS v4
+- **UI Components:** shadcn/ui (v4) with Base UI
 - **Language:** TypeScript
 - **Auth:** NextAuth (Auth.js) — pairs with Passport on the backend
 - **Data fetching / server state:** TanStack Query (React Query)
-- **Styling / UI:** Tailwind CSS + shadcn/ui
+- **Icons:** Lucide React
+- **Theming:** next-themes (dark/light mode)
+- **Package manager:** pnpm
 
 ## Scope (from the assignment)
 
@@ -32,6 +36,18 @@ Next.js web app for the SkinX fullstack assignment. See the root `CLAUDE.md` for
 - **postedAt** — Time when the post was created
 - **postedBy** — Author of the post
 - **tags** — Tags for the post (a post can have more than one tag)
+
+## Code Conventions
+
+- **File names:** kebab-case (e.g., `theme-toggle.tsx`, `particles-network.tsx`)
+- **Components:** UpperCamelCase with named exports (`export function ThemeToggle`), not default exports.
+- **Component location:** Page-specific components go in a `_components/` folder next to where they're used. Shared components go in the root `components/` folder.
+- Use `pnpm` for all package management commands.
+
+## Guidelines
+
+- Use shadcn/ui components whenever possible. Install new components via `pnpm dlx shadcn@latest add <component>`.
+- Support both light and dark themes. Use `next-themes` and Tailwind's `dark:` variants.
 
 ---
 

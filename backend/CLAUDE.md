@@ -6,6 +6,7 @@ Node.js API service for the SkinX fullstack assignment. See the root `CLAUDE.md`
 
 - **Runtime:** Node.js
 - **Language:** TypeScript
+- **Package manager:** pnpm
 - **Framework:** Express
 - **ORM:** TypeORM
 - **Database:** PostgreSQL
