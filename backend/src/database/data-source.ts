@@ -2,7 +2,7 @@ import "reflect-metadata";
 import "dotenv/config";
 import { DataSource } from "typeorm";
 import { SnakeNamingStrategy } from "typeorm-naming-strategies";
-import { Admin, Post, Tag, User } from "../entities/index.js";
+import { Admin, Post, Tag, User } from "@/entities/index.ts";
 
 /**
  * TypeORM DataSource — single source of truth for the schema.

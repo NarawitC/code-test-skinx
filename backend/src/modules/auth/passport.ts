@@ -1,7 +1,7 @@
 import passport from "passport";
-import { AppDataSource } from "../../database/data-source.js";
-import { Admin } from "../../entities/index.js";
-import { createJwtStrategy } from "./jwt.strategy.js";
+import { AppDataSource } from "@/database/data-source.ts";
+import { Admin } from "@/entities/index.ts";
+import { createJwtStrategy } from "@/modules/auth/jwt.strategy.ts";
 
 /** Register the JWT strategy. Call once, after AppDataSource is
  *  initialized and before mounting protected routes. */

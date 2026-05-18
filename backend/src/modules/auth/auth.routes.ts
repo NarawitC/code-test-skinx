@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { asyncHandler } from "../../common/async-handler.js";
-import { validate } from "../../common/validate.js";
-import { requireAuth } from "./auth.guard.js";
-import { loginBodySchema } from "./auth.schema.js";
-import { login, me } from "./auth.controller.js";
+import { asyncHandler } from "@/common/async-handler.ts";
+import { validate } from "@/common/validate.ts";
+import { requireAuth } from "@/modules/auth/auth.guard.ts";
+import { loginBodySchema } from "@/modules/auth/auth.schema.ts";
+import { login, me } from "@/modules/auth/auth.controller.ts";
 
 export const authRouter = Router();
 

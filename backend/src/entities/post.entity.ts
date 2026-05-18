@@ -6,9 +6,10 @@ import {
   ManyToMany,
   ManyToOne,
   PrimaryColumn,
-} from 'typeorm';
-import { Tag } from './tag.entity.js';
-import { User } from './user.entity.js';
+} from "typeorm";
+import { Tag } from "@/entities/tag.entity.ts";
+import { User } from "@/entities/user.entity.ts";
+import { BaseEntity } from "typeorm";
 
 /**
  * A blog post. `content` is stored as raw HTML (rendered by the frontend).
@@ -19,20 +20,20 @@ import { User } from './user.entity.js';
  * (`post_id`, `tag_id`).
  */
 @Entity()
-export class Post {
-  @PrimaryColumn('uuid')
+export class Post extends BaseEntity {
+  @PrimaryColumn("uuid")
   id!: string;
 
-  @Column({ type: 'text' })
+  @Column({ type: "text" })
   title!: string;
 
-  @Column({ type: 'text' })
+  @Column({ type: "text" })
   content!: string;
 
   /** Indexed: the post list is ordered by recency. Maps to `posted_at`
    *  via SnakeNamingStrategy. */
   @Index()
-  @Column({ type: 'timestamptz' })
+  @Column({ type: "timestamptz" })
   postedAt!: Date;
 
   @ManyToOne(() => User, (user) => user.posts, { nullable: false })

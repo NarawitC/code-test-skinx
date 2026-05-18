@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import { ZodError } from "zod";
-import { AppError } from "./http-error.js";
+import { AppError } from "@/common/http-error.ts";
 
 /** 404 for unmatched routes — forwarded to the error handler. */
 export const notFoundHandler: RequestHandler = (_req, _res, next) => {

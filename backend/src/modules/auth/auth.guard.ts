@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import passport from "passport";
-import { UnauthorizedError } from "../../common/http-error.js";
+import { UnauthorizedError } from "@/common/http-error.ts";
 
 /** Authenticate via the JWT strategy and surface failures through the
  *  JSON error envelope instead of passport's default plaintext 401. */

@@ -1,5 +1,5 @@
-import { Column, Entity, OneToMany, PrimaryColumn } from 'typeorm';
-import { Post } from './post.entity.js';
+import { BaseEntity, Column, Entity, OneToMany, PrimaryColumn } from "typeorm";
+import { Post } from "@/entities/post.entity.ts";
 
 /**
  * Post author. Data only — authors cannot log in (system access is via
@@ -10,11 +10,11 @@ import { Post } from './post.entity.js';
  * auto-quotes it; the generated seed SQL quotes it too).
  */
 @Entity()
-export class User {
-  @PrimaryColumn('uuid')
+export class User extends BaseEntity {
+  @PrimaryColumn("uuid")
   id!: string;
 
-  @Column({ type: 'text' })
+  @Column({ type: "text" })
   name!: string;
 
   @OneToMany(() => Post, (post) => post.author)

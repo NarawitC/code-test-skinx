@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AppDataSource } from '../database/data-source.js';
+import { AppDataSource } from '@/database/data-source.ts';
 
 /**
  * Seeds the database from the INSERT-only SQL in `format-data/sql/`.

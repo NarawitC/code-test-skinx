@@ -1,15 +1,9 @@
 import type { Request, Response } from "express";
-import { AppDataSource } from "../../database/data-source.js";
-import { Admin } from "../../entities/index.js";
-import { env } from "../../common/env.js";
-import { AuthService } from "./auth.service.js";
-import type { LoginBody } from "./auth.schema.js";
+import { env } from "@/common/env.ts";
+import { AuthService } from "@/modules/auth/auth.service.ts";
+import type { LoginBody } from "@/modules/auth/auth.schema.ts";
 
-const service = new AuthService(
-  AppDataSource.getRepository(Admin),
-  env.JWT_SECRET,
-  env.JWT_EXPIRES_IN,
-);
+const service = new AuthService(env.JWT_SECRET, env.JWT_EXPIRES_IN);
 
 export async function login(_req: Request, res: Response): Promise<void> {
   const { username, password } = res.locals.input.body as LoginBody;

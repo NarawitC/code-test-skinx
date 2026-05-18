@@ -1,6 +1,6 @@
 import { Strategy as JwtStrategy, ExtractJwt } from "passport-jwt";
 import type { Repository } from "typeorm";
-import type { Admin } from "../../entities/index.js";
+import type { Admin } from "@/entities/index.ts";
 
 interface JwtPayload {
   sub: string;
