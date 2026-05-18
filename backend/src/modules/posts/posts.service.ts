@@ -1,5 +1,6 @@
 import { In } from "typeorm";
 import { Post } from "@/entities/post.entity.ts";
+import { AppDataSource } from "@/database/data-source.ts";
 import { NotFoundError } from "@/common/http-error.ts";
 
 export interface GetAllPostsParams {
@@ -15,9 +16,8 @@ export interface GetAllPostsResult {
   total: number;
 }
 
-/** Post reads. Active Record (matches AuthService/TagsService); `Post`
- *  extends TypeORM `BaseEntity`. Listing is two-phase: resolve the
- *  ordered page of ids first, then hydrate with relations. */
+/** Post reads (Active Record). List is two-phase: page the ids first,
+ *  then hydrate with relations. */
 export class PostsService {
   async getAll({
     tags,
@@ -40,7 +40,31 @@ export class PostsService {
       pageIds = rows.map((r) => r.id);
       total = await Post.count();
     } else {
-      // All ids that carry every requested tag id, recency-ordered.
+      // AND filter: WHERE keeps only requested-tag rows; HAVING
+      // COUNT(DISTINCT tag.id) = tags.length means the post has them all.
+      // (Assumes no duplicate ids in `tags`.) `total` repeats the same
+      // grouped predicate in a subquery so it matches the paged result.
+      const totalRow = await AppDataSource.createQueryBuilder()
+        .select("COUNT(*)", "count")
+        .from(
+          (qb) =>
+            qb
+              .subQuery()
+              .select("post.id", "id")
+              .from(Post, "post")
+              .innerJoin("post.tags", "tag")
+              .where("tag.id IN (:...tags)", { tags })
+              .groupBy("post.id")
+              .having("COUNT(DISTINCT tag.id) = :tagCount", {
+                tagCount: tags.length,
+              }),
+          "sub",
+        )
+        .getRawOne<{ count: string }>();
+      total = Number(totalRow?.count ?? 0);
+
+      // Same predicate, paginated at the DB (LIMIT/OFFSET apply after
+      // GROUP BY/HAVING/ORDER BY).
       const rows = await Post.createQueryBuilder("post")
         .select("post.id", "id")
         .innerJoin("post.tags", "tag")
@@ -48,16 +72,18 @@ export class PostsService {
         .groupBy("post.id")
         .having("COUNT(DISTINCT tag.id) = :tagCount", { tagCount: tags.length })
         .orderBy("post.postedAt", "DESC")
+        .limit(pageSize)
+        .offset(offset)
         .getRawMany<{ id: string }>();
-      const allIds = rows.map((r) => r.id);
-      total = allIds.length;
-      pageIds = allIds.slice(offset, offset + pageSize);
+      pageIds = rows.map((r) => r.id);
     }
 
     if (pageIds.length === 0) {
       return { data: [], page, pageSize, total };
     }
 
+    // Hydrate the page; `IN` doesn't preserve order, so re-order to match
+    // the recency-ordered ids. Returns each post's full tag list.
     const entities = await Post.find({
       where: { id: In(pageIds) },
       relations: { author: true, tags: true },
