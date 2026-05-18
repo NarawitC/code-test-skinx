@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express, { type Request, type Response } from "express";
 import { authRouter } from "@/modules/auth/auth.routes.ts";
+import { tagsRouter } from "@/modules/tags/tags.routes.ts";
 import { AppDataSource } from "@/database/data-source.ts";
 import { errorHandler, notFoundHandler } from "@/common/error-handler.ts";
 import passport from "passport";
@@ -21,6 +22,7 @@ app.get("/health", (_req: Request, res: Response) => {
 });
 
 app.use("/auth", authRouter);
+app.use("/tags", tagsRouter);
 
 // Must be registered last: 404 → JSON, then the central error envelope.
 app.use(notFoundHandler);
