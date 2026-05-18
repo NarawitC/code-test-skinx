@@ -1,7 +1,8 @@
+name: skinx
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: skinx-postgres
+    container_name: postgres-skinx
     restart: unless-stopped
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
