@@ -1,4 +1,3 @@
-import type { Repository } from "typeorm";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { UnauthorizedError } from "@/common/http-error.ts";
