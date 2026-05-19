@@ -10,6 +10,7 @@ Next.js web app for the SkinX fullstack assignment. See the root `CLAUDE.md` for
 - **Language:** TypeScript
 - **Auth:** NextAuth (Auth.js) — pairs with Passport on the backend
 - **Data fetching / server state:** TanStack Query (React Query)
+- **State manager:** zustand 
 - **Icons:** Lucide React
 - **Theming:** next-themes (dark/light mode)
 - **Package manager:** pnpm
