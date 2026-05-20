@@ -43,8 +43,8 @@ export function PostCard({ post, variant = "desktop" }: PostCardProps) {
       </p>
       <div
         className={cn(
-          "mt-auto flex items-center justify-between gap-3 border-t pt-3",
-          variant === "desktop" ? "mt-6" : "mt-4",
+          "mt-auto flex items-center justify-between gap-3 border-t",
+          variant === "desktop" ? "pt-6" : "pt-4",
         )}
       >
         <div className="flex min-w-0 items-center gap-2">
