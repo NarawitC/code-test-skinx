@@ -57,7 +57,7 @@ export function PostCard({ post, variant = "desktop" }: PostCardProps) {
           {(variant === "mobile" ? restTags : post.tags).map((tag) => (
             <span
               key={tag.id}
-              className="bg-muted text-muted-foreground rounded-md px-2 py-0.5 text-[11px] font-medium"
+              className="bg-secondary text-secondary-foreground rounded-md px-2 py-0.5 text-[11px] font-medium"
             >
               {tag.name}
             </span>
