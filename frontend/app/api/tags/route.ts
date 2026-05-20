@@ -17,6 +17,8 @@ export async function GET() {
   const body = await res.text();
   return new NextResponse(body, {
     status: res.status,
-    headers: { "content-type": "application/json" },
+    headers: {
+      "content-type": res.headers.get("content-type") ?? "application/json",
+    },
   });
 }
