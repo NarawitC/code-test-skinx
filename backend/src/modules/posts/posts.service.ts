@@ -1,10 +1,9 @@
 import { In } from "typeorm";
 import { Post } from "@/entities/post.entity.ts";
-import { AppDataSource } from "@/database/data-source.ts";
 import { NotFoundError } from "@/common/http-error.ts";
 
 export interface GetAllPostsParams {
-  tags: string[];
+  tag?: string;
   page: number;
   pageSize: number;
 }
@@ -16,11 +15,11 @@ export interface GetAllPostsResult {
   total: number;
 }
 
-/** Post reads (Active Record). List is two-phase: page the ids first,
+/** Post reads (Active Record). getAll is two-phase: page the ids first,
  *  then hydrate with relations. */
 export class PostsService {
   async getAll({
-    tags,
+    tag,
     page,
     pageSize,
   }: GetAllPostsParams): Promise<GetAllPostsResult> {
@@ -29,7 +28,7 @@ export class PostsService {
     let pageIds: string[];
     let total: number;
 
-    if (tags.length === 0) {
+    if (!tag) {
       // No filter: all posts, recency-ordered, paginated.
       const rows = await Post.createQueryBuilder("post")
         .select("post.id", "id")
@@ -40,37 +39,15 @@ export class PostsService {
       pageIds = rows.map((r) => r.id);
       total = await Post.count();
     } else {
-      // AND filter: WHERE keeps only requested-tag rows; HAVING
-      // COUNT(DISTINCT tag.id) = tags.length means the post has them all.
-      // (Assumes no duplicate ids in `tags`.) `total` repeats the same
-      // grouped predicate in a subquery so it matches the paged result.
-      const totalRow = await AppDataSource.createQueryBuilder()
-        .select("COUNT(*)", "count")
-        .from(
-          (qb) =>
-            qb
-              .subQuery()
-              .select("post.id", "id")
-              .from(Post, "post")
-              .innerJoin("post.tags", "tag")
-              .where("tag.id IN (:...tags)", { tags })
-              .groupBy("post.id")
-              .having("COUNT(DISTINCT tag.id) = :tagCount", {
-                tagCount: tags.length,
-              }),
-          "sub",
-        )
-        .getRawOne<{ count: string }>();
-      total = Number(totalRow?.count ?? 0);
-
-      // Same predicate, paginated at the DB (LIMIT/OFFSET apply after
-      // GROUP BY/HAVING/ORDER BY).
-      const rows = await Post.createQueryBuilder("post")
-        .select("post.id", "id")
+      // Single-tag filter: INNER JOIN keeps posts that carry the tag.
+      const base = Post.createQueryBuilder("post")
         .innerJoin("post.tags", "tag")
-        .where("tag.id IN (:...tags)", { tags })
-        .groupBy("post.id")
-        .having("COUNT(DISTINCT tag.id) = :tagCount", { tagCount: tags.length })
+        .where("tag.id = :tag", { tag });
+
+      total = await base.clone().getCount();
+
+      const rows = await base
+        .select("post.id", "id")
         .orderBy("post.postedAt", "DESC")
         .limit(pageSize)
         .offset(offset)

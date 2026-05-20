@@ -8,8 +8,8 @@ import type {
 const service = new PostsService();
 
 export async function getAll(_req: Request, res: Response): Promise<void> {
-  const { tags, page, pageSize } = res.locals.input.query as PostsListQuery;
-  res.json(await service.getAll({ tags, page, pageSize }));
+  const { tag, page, pageSize } = res.locals.input.query as PostsListQuery;
+  res.json(await service.getAll({ tag, page, pageSize }));
 }
 
 export async function getOne(_req: Request, res: Response): Promise<void> {
