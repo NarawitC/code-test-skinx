@@ -1,4 +1,4 @@
-import type { PostsPage } from "@/types/post";
+import type { Post, PostsPage } from "@/types/post";
 import type { Tag } from "@/types/tag";
 
 export class ApiError extends Error {
@@ -38,4 +38,8 @@ export function fetchPosts({
   params.set("pageSize", String(pageSize));
   if (tag) params.set("tag", tag);
   return getJson<PostsPage>(`/api/posts?${params.toString()}`);
+}
+
+export function fetchPost(id: string): Promise<Post> {
+  return getJson<Post>(`/api/posts/${encodeURIComponent(id)}`);
 }

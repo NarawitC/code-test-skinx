@@ -6,7 +6,7 @@ import {
   useQuery,
 } from "@tanstack/react-query";
 
-import { fetchPosts } from "@/lib/api-client";
+import { fetchPost, fetchPosts } from "@/lib/api-client";
 
 interface CommonParams {
   tag?: string;
@@ -22,6 +22,14 @@ export function usePostsPage({
     queryKey: ["posts", { tag: tag ?? null, page, pageSize }],
     queryFn: () => fetchPosts({ tag, page, pageSize }),
     placeholderData: keepPreviousData,
+  });
+}
+
+export function usePost(id: string) {
+  return useQuery({
+    queryKey: ["post", id],
+    queryFn: () => fetchPost(id),
+    enabled: Boolean(id),
   });
 }
 
