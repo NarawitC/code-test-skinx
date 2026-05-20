@@ -37,11 +37,11 @@ export async function GET(request: NextRequest) {
   const outgoing = new URLSearchParams();
   outgoing.set("page", String(page));
   outgoing.set("pageSize", String(pageSize));
-  if (tag) outgoing.append("tags", tag);
+  if (tag) outgoing.set("tag", tag);
 
   const res = await fetch(`${env.API_URL}/posts?${outgoing.toString()}`, {
     headers: { Authorization: `Bearer ${session.accessToken}` },
-    cache: "no-store",
+    cache: "no-cache",
   });
 
   const body = await res.text();
