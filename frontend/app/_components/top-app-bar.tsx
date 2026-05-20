@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { BrandLogo } from "@/components/brand-logo";
+import { LogoutButton } from "@/app/_components/logout-button";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { initials } from "@/lib/initials";
@@ -22,6 +23,7 @@ export function TopAppBar({ username }: TopAppBarProps) {
             {initials(username) || "U"}
           </AvatarFallback>
         </Avatar>
+        <LogoutButton />
       </div>
     </header>
   );
