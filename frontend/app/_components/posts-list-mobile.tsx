@@ -1,12 +1,11 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
-
 import { LoadMoreButton } from "@/app/_components/load-more-button";
 import { PostCard } from "@/app/_components/post-card";
 import { PostCardSkeleton } from "@/app/_components/post-card-skeleton";
 import { Button } from "@/components/ui/button";
 import { usePostsInfinite } from "@/hooks/use-posts";
+import { useUpdateFilter } from "@/hooks/use-update-filter";
 
 const PAGE_SIZE = 5;
 
@@ -15,8 +14,7 @@ interface PostsListMobileProps {
 }
 
 export function PostsListMobile({ tag }: PostsListMobileProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+  const updateFilter = useUpdateFilter();
   const query = usePostsInfinite({ tag, pageSize: PAGE_SIZE });
 
   if (query.isPending) {
@@ -54,12 +52,7 @@ export function PostsListMobile({ tag }: PostsListMobileProps) {
           <Button
             type="button"
             variant="outline"
-            onClick={() => {
-              const params = new URLSearchParams(searchParams.toString());
-              params.delete("tag");
-              params.delete("page");
-              router.replace(`/?${params.toString()}`, { scroll: false });
-            }}
+            onClick={() => updateFilter({ tag: null, page: null })}
           >
             Clear filter
           </Button>

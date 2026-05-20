@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Check, ChevronsUpDown, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -20,29 +20,23 @@ import {
 } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTags } from "@/hooks/use-tags";
+import { useUpdateFilter } from "@/hooks/use-update-filter";
 import { cn } from "@/lib/utils";
 
-const ALL = { id: "__all__", name: "All" } as const;
+const ALL = { name: "All" } as const;
 
 export function TagFilter() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const activeId = searchParams.get("tag");
   const { data: tags, isPending, isError } = useTags();
+  const updateFilter = useUpdateFilter();
   const [open, setOpen] = React.useState(false);
 
   const activeName =
     activeId && tags ? tags.find((t) => t.id === activeId)?.name : undefined;
 
   function select(nextId: string | null) {
-    const params = new URLSearchParams(searchParams.toString());
-    if (nextId) {
-      params.set("tag", nextId);
-    } else {
-      params.delete("tag");
-    }
-    params.delete("page");
-    router.replace(`/?${params.toString()}`, { scroll: false });
+    updateFilter({ tag: nextId, page: null });
     setOpen(false);
   }
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { formatPostedAt } from "@/lib/format-date";
+import { initials } from "@/lib/initials";
 import { htmlToText } from "@/lib/sanitize";
 import { cn } from "@/lib/utils";
 import type { Post } from "@/types/post";
@@ -9,16 +10,6 @@ import type { Post } from "@/types/post";
 interface PostCardProps {
   post: Post;
   variant?: "desktop" | "mobile";
-}
-
-function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
 }
 
 export function PostCard({ post, variant = "desktop" }: PostCardProps) {

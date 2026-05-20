@@ -1,12 +1,13 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
 import { PaginationNumbered } from "@/app/_components/pagination-numbered";
 import { PostCard } from "@/app/_components/post-card";
 import { PostCardSkeleton } from "@/app/_components/post-card-skeleton";
 import { Button } from "@/components/ui/button";
 import { usePostsPage } from "@/hooks/use-posts";
+import { useUpdateFilter } from "@/hooks/use-update-filter";
 
 const PAGE_SIZE = 9;
 
@@ -15,22 +16,12 @@ interface PostsGridDesktopProps {
 }
 
 export function PostsGridDesktop({ tag }: PostsGridDesktopProps) {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const pageParam = Number.parseInt(searchParams.get("page") ?? "1", 10);
   const page = Number.isFinite(pageParam) && pageParam >= 1 ? pageParam : 1;
+  const updateFilter = useUpdateFilter();
 
   const query = usePostsPage({ tag, page, pageSize: PAGE_SIZE });
-
-  function setPage(next: number) {
-    const params = new URLSearchParams(searchParams.toString());
-    if (next <= 1) {
-      params.delete("page");
-    } else {
-      params.set("page", String(next));
-    }
-    router.replace(`/?${params.toString()}`, { scroll: false });
-  }
 
   if (query.isPending) {
     return (
@@ -64,12 +55,7 @@ export function PostsGridDesktop({ tag }: PostsGridDesktopProps) {
           <Button
             type="button"
             variant="outline"
-            onClick={() => {
-              const params = new URLSearchParams(searchParams.toString());
-              params.delete("tag");
-              params.delete("page");
-              router.replace(`/?${params.toString()}`, { scroll: false });
-            }}
+            onClick={() => updateFilter({ tag: null, page: null })}
           >
             Clear filter
           </Button>
@@ -89,7 +75,7 @@ export function PostsGridDesktop({ tag }: PostsGridDesktopProps) {
         page={page}
         total={total}
         pageSize={PAGE_SIZE}
-        onPageChange={setPage}
+        onPageChange={(next) => updateFilter({ page: next })}
       />
     </>
   );
