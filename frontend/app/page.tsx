@@ -1,9 +1,19 @@
-import { Button } from "@/components/ui/button";
+import { redirect } from "next/navigation";
 
-export default function Page() {
+import { auth } from "@/auth";
+import { PostsView } from "@/app/_components/posts-view";
+import { TopAppBar } from "@/app/_components/top-app-bar";
+
+export default async function HomePage() {
+  const session = await auth();
+  if (!session?.user) {
+    redirect("/login");
+  }
+
   return (
-    <div className="container mx-auto flex">
-      <>Home page</>
+    <div className="bg-background min-h-screen">
+      <TopAppBar username={session.user.username} />
+      <PostsView />
     </div>
   );
 }
