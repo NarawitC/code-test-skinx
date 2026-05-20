@@ -41,12 +41,12 @@ export function PostCard({ post, variant = "desktop" }: PostCardProps) {
         <div className="flex min-w-0 items-center gap-2">
           <Avatar className="size-7">
             <AvatarFallback className="bg-primary text-primary-foreground text-[10px] font-semibold">
-              {initials(post.author.username) || "?"}
+              {initials(post.author.name) || "?"}
             </AvatarFallback>
           </Avatar>
           <div className="flex min-w-0 flex-col">
             <span className="truncate text-xs font-medium">
-              {post.author.username}
+              {post.author.name}
             </span>
             <span className="text-muted-foreground text-[11px]">
               {formatPostedAt(post.postedAt)}

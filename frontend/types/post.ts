@@ -2,8 +2,7 @@ import type { Tag } from "@/types/tag";
 
 export interface Author {
   id: string;
-  username: string;
-  role?: string;
+  name: string;
 }
 
 export interface Post {
